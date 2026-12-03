@@ -25,6 +25,10 @@ function App() {
 setCart(cart.map(item => +item.id === +book.id ? {...item, quantity: +quantity} : item))
  }
 
+ function removeBook(book){
+ setCart(cart.filter(item => +item.id !== +book.id))
+ }
+
   return (
     <Router>
       <div className="App">
@@ -33,7 +37,7 @@ setCart(cart.map(item => +item.id === +book.id ? {...item, quantity: +quantity} 
           <Route path="/" element={<Home />} />
           <Route path="/books" element={<Books books={ books } />} />
           <Route path="/books/:id" element={<BookInfo books={ books } addToCart={ addToCart }/>} />
-          <Route path="/cart" element={<Cart cart={ cart } changeQuantity={ changeQuantity }/>} />
+          <Route path="/cart" element={<Cart cart={ cart } changeQuantity={ changeQuantity } removeBook={ removeBook }/>} />
         </Routes>
         <Footer />
       </div>

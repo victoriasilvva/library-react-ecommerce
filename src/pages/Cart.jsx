@@ -1,7 +1,7 @@
 import React from 'react';
 import EmptyCart from '../assets/empty_cart.svg';
 
-function Cart({ cart, cartQuantity, changeQuantity }) {
+function Cart({ cart, cartQuantity, changeQuantity, removeBook }) {
     return (
         <div id="books__body">
             <main id="books__main">
@@ -28,7 +28,7 @@ function Cart({ cart, cartQuantity, changeQuantity }) {
                                                         <span className="cart__book--price">
                                                             ${book.salePrice ? book.salePrice : book.originalPrice}
                                                         </span>
-                                                        <button className="cart__book--remove">Remove</button>
+                                                        <button className="cart__book--remove" onClick={ () => removeBook(book) }>Remove</button>
                                                     </div>
                                                 </div>
                                                 <div className="cart__quantity">
