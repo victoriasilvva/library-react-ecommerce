@@ -2,6 +2,11 @@ import React from 'react';
 import EmptyCart from '../assets/empty_cart.svg';
 
 function Cart({ cart, cartQuantity, changeQuantity, removeBook }) {
+    function subtotal(){
+        let price = 0;
+        cart.forEach(item => price += +((item.salePrice || item.originalPrice) * item.quantity)) ;
+        return price
+    }
     return (
         <div id="books__body">
             <main id="books__main">
@@ -60,12 +65,18 @@ function Cart({ cart, cartQuantity, changeQuantity, removeBook }) {
                             </div>
                         </div>
                         <div className="total">
-                            <div className="total__item total__sub--title">
+                            <div className="total__item total__sub-total">
                                 <span>Subtotal</span>
-                                <span>{}</span>
+                                <span>${ subtotal().toFixed(2) }</span>
                             </div>
-                            <div className="total__item total__tax"></div>
-                            <div className="total__item total__price"></div>
+                            <div className="total__item total__tax">
+                                <span>Tax</span>
+                                <span>${ (subtotal() * .1).toFixed(2) }</span>
+                            </div>
+                            <div className="total__item total__price">
+                                <span>Total</span>
+                                <span>${ (subtotal() * 1.1).toFixed(2) }</span>
+                            </div>
                             <button className="btn btn__checkout no-cursor">Proceed to checkout</button>
                         </div>
                     </div>
