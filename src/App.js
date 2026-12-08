@@ -8,6 +8,7 @@ import Books from './pages/Books.jsx';
 import { books } from './data.js';
 import BookInfo from './pages/BookInfo.jsx';
 import Cart from './pages/Cart.jsx';
+import ScrollToTop from './components/ScrollToTop.jsx';
 
 
 function App() {
@@ -30,14 +31,14 @@ setCart(cart.map(item => +item.id === +book.id ? {...item, quantity: +quantity} 
  }
 
   return (
-    <Router>
+    <Router scrollToTop={ ScrollToTop }>
       <div className="App">
-        <Nav />
+        <Nav cart={ cart }/>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/books" element={<Books books={ books } />} />
-          <Route path="/books/:id" element={<BookInfo books={ books } addToCart={ addToCart }/>} />
-          <Route path="/cart" element={<Cart cart={ cart } changeQuantity={ changeQuantity } removeBook={ removeBook }/>} />
+          <Route path="/books/:id" element={<BookInfo books={ books } addToCart={ addToCart } cart={ cart }/>} />
+          <Route path="/cart" element={<Cart cart={ cart } changeQuantity={ changeQuantity } removeBook={ removeBook } />} />
         </Routes>
         <Footer />
       </div>

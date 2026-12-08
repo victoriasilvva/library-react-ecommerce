@@ -3,13 +3,21 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import LibraryLogo from '../assets/Library.svg';
 import { Link } from 'react-router-dom';
 
-function Nav() {
+function Nav( { cart } ) {
     function openMenu(){
         document.body.classList += " menu--open"
     }
     function closeMenu(){
         document.body.classList.remove('menu--open')
     }
+
+    function booksInCart(){
+        let cartAmt = 0;
+        cart.forEach(item => 
+     cartAmt += item.quantity)
+     return cartAmt
+    }
+
     return (
         <nav>
             <div className="nav__container">
@@ -32,7 +40,7 @@ function Nav() {
                         <Link to="/cart" className="nav__link">
                             <FontAwesomeIcon icon="shopping-cart" />
                         </Link>
-                        <span className="cart__length">2</span>
+                        { cart.length > 0 && <span className="cart__length">{ booksInCart() }</span> }
                     </li>
                 </ul>
                 <div className="menu__backdrop">

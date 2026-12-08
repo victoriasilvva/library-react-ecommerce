@@ -65,6 +65,7 @@ function Cart({ cart, cartQuantity, changeQuantity, removeBook }) {
                             </div>
                         </div>
                         <div className="total">
+                            {cart.length > 0 && <>
                             <div className="total__item total__sub-total">
                                 <span>Subtotal</span>
                                 <span>${ subtotal().toFixed(2) }</span>
@@ -73,11 +74,13 @@ function Cart({ cart, cartQuantity, changeQuantity, removeBook }) {
                                 <span>Tax</span>
                                 <span>${ (subtotal() * .1).toFixed(2) }</span>
                             </div>
-                            <div className="total__item total__price">
+                             <div className="total__item total__price">
                                 <span>Total</span>
                                 <span>${ (subtotal() * 1.1).toFixed(2) }</span>
                             </div>
-                            <button className="btn btn__checkout no-cursor">Proceed to checkout</button>
+                            <button className="btn btn__checkout no-cursor" onClick={() => alert("Haven't gotten around to the checkout for this project yet!")} >Proceed to checkout</button>
+                            </>
+                            }
                         </div>
                     </div>
                 </div>

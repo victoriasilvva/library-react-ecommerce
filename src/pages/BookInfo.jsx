@@ -5,11 +5,15 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Rating from '../components/ui/Rating.jsx';
 import Pricing from '../components/ui/Pricing.jsx'; 
 
-function BookInfo({ books, addToCart }) {
+function BookInfo({ books, addToCart, cart, isBookInCart }) {
     const { id } = useParams();
     const book = books.find(book => +book.id === +id)
 
+function isBookInCart(book){
+    console.log("Go to cart");
+    return cart.find(item => +item.id === +book.id);
 
+}
 
     return (
         <div id="books__body">
@@ -40,7 +44,9 @@ function BookInfo({ books, addToCart }) {
                                     <p className="book__summary--para">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aspernatur amet tempora fuga aliquid blanditiis laboriosam, assumenda illum sapiente accusamus architecto, voluptatem suscipit beatae est vitae soluta alias nam impedit dolorem?</p>
                                     <p className="book__summary--para">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Reiciendis quos commodi omnis dolorem, veniam accusamus sit odio labore a reprehenderit odit eos ullam debitis enim? Eveniet quae minus reprehenderit magnam?</p>
                                 </div>
-                                <button className="btn" onClick={ () => addToCart(book) }>Add to cart</button>
+                                {isBookInCart(book) ? <Link to="/cart"><button className="btn">View Cart</button></Link> : <button className="btn" onClick={ () => addToCart(book)} >Add to cart</button>
+                                }
+                                
                             </div>
                         </div>
                     </div>
