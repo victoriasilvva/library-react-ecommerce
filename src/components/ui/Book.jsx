@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Rating from './Rating.jsx';
 import { Link } from 'react-router-dom';
 import Pricing from './Pricing.jsx';

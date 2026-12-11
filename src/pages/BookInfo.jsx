@@ -3,17 +3,17 @@ import { useParams, Link } from 'react-router-dom';
 import Book from '../components/ui/Book.jsx';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Rating from '../components/ui/Rating.jsx';
-import Pricing from '../components/ui/Pricing.jsx'; 
+import Pricing from '../components/ui/Pricing.jsx';
 
-function BookInfo({ books, addToCart, cart, isBookInCart }) {
+function BookInfo({ books, addToCart, cart }) {
     const { id } = useParams();
     const book = books.find(book => +book.id === +id)
 
-function isBookInCart(book){
-    console.log("Go to cart");
-    return cart.find(item => +item.id === +book.id);
+    function isBookInCart(book) {
+        console.log("Go to cart");
+        return cart.find(item => +item.id === +book.id);
 
-}
+    }
 
     return (
         <div id="books__body">
@@ -37,16 +37,16 @@ function isBookInCart(book){
                                     {<Rating book={book} />}
                                 </div>
                                 <div className="book__selected--price">
-                                {<Pricing book={book} />}
+                                    {<Pricing book={book} />}
                                 </div>
                                 <div className="book__summary">
                                     <h3 className="book__summary--title">Summary</h3>
                                     <p className="book__summary--para">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aspernatur amet tempora fuga aliquid blanditiis laboriosam, assumenda illum sapiente accusamus architecto, voluptatem suscipit beatae est vitae soluta alias nam impedit dolorem?</p>
                                     <p className="book__summary--para">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Reiciendis quos commodi omnis dolorem, veniam accusamus sit odio labore a reprehenderit odit eos ullam debitis enim? Eveniet quae minus reprehenderit magnam?</p>
                                 </div>
-                                {isBookInCart(book) ? <Link to="/cart"><button className="btn">View Cart</button></Link> : <button className="btn" onClick={ () => addToCart(book)} >Add to cart</button>
+                                {isBookInCart(book) ? <Link to="/cart"><button className="btn">View Cart</button></Link> : <button className="btn" onClick={() => addToCart(book)} >Add to cart</button>
                                 }
-                                
+
                             </div>
                         </div>
                     </div>
